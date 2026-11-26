@@ -60,6 +60,16 @@ if os.name == "nt":
     _win32.AssignProcessToJobObject.restype = wintypes.BOOL
     _win32.CloseHandle.argtypes = [wintypes.HANDLE]
     _win32.CloseHandle.restype = wintypes.BOOL
+    _win32.TerminateJobObject.argtypes = [wintypes.HANDLE, wintypes.UINT]
+    _win32.TerminateJobObject.restype = wintypes.BOOL
+    _win32.QueryInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p,
+                                                 wintypes.DWORD, ctypes.c_void_p]
+    _win32.QueryInformationJobObject.restype = wintypes.BOOL
+
+    class _ComptabiliteWindows(ctypes.Structure):
+        _fields_ = [("temps", ctypes.c_int64 * 4), ("defauts_page", wintypes.DWORD),
+                    ("total", wintypes.DWORD), ("actifs", wintypes.DWORD),
+                    ("termines", wintypes.DWORD)]
 
 
 class _GroupeWindows:
@@ -90,8 +100,23 @@ class _GroupeWindows:
 
     def fermer(self) -> None:
         if self._groupe:
-            _win32.CloseHandle(self._groupe)
-            self._groupe = None
+            try:
+                # CloseHandle seul demande l’arrêt de façon asynchrone. Attendre
+                # les descendants évite de signaler la fin alors qu’un travailleur
+                # conserve encore un verrou sur son dossier ou ses sorties.
+                _win32.TerminateJobObject(self._groupe, 1)
+                limite = time.monotonic() + 4
+                while time.monotonic() < limite:
+                    compteurs = _ComptabiliteWindows()
+                    if not _win32.QueryInformationJobObject(self._groupe, 1, ctypes.byref(compteurs),
+                                                           ctypes.sizeof(compteurs), None):
+                        break
+                    if compteurs.actifs == 0:
+                        break
+                    time.sleep(0.02)
+            finally:
+                _win32.CloseHandle(self._groupe)
+                self._groupe = None
 
 
 @dataclass(frozen=True)

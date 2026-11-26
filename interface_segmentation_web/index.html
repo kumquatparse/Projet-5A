@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Segmentation guidée · Tablette</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="marque"><span class="icone">≋</span><div><strong>Les couches de la tablette</strong><span>Segmentation guidée par un point</span></div></div><span id="source" class="source">Chargement de la source…</span></header>
+<main>
+<aside>
+<div class="etape">01 · Choisir l’image</div>
+<label for="filtre">Image filtrée</label><select id="filtre"><option value="frangi">Frangi · Gauss, échelles 2 et 5</option><option value="sato">Sato · échelles 1 à 6</option></select>
+<label for="coupe" id="label-coupe">Coupe FIJI</label><div class="navigation"><button id="precedente" title="Coupe précédente" aria-label="Coupe précédente">←</button><input id="coupe" type="number" min="1" value="1000"><button id="suivante" title="Coupe suivante" aria-label="Coupe suivante">→</button></div><div id="plage" class="aide"></div>
+<button id="charger" class="secondaire plein">Afficher cette coupe</button>
+<div class="separateur"></div>
+<div class="etape">02 · Cliquer sur une couche</div>
+<p class="intro">Clique au centre d’une bande claire dans l’image filtrée. Le suivi part dans les deux sens. Chaque nouveau tracé s’arrête à au moins 4 px des lignes déjà sélectionnées ; les masques restent séparés.</p>
+<label for="seuil">Signal minimal <output id="seuil-val">18 %</output></label><input id="seuil" type="range" min="4" max="60" value="18" step="1"><p class="aide">Plus bas : suit les parties faibles, avec un risque de saut vers une autre ligne.</p>
+<div class="deux"><div><label for="rupture">Rupture max.</label><div class="unite"><input id="rupture" type="number" min="0" max="30" value="6"><span>px</span></div></div><div><label for="largeur">Largeur max.</label><div class="unite"><input id="largeur" type="number" min="2" max="80" value="30"><span>px</span></div></div></div>
+<button id="recalculer" class="secondaire plein" disabled>Relancer le dernier clic</button>
+<div class="separateur"></div>
+<div class="titre-liste"><span class="etape">03 · Contrôler les tracés</span><span id="nombre" class="badge">0</span></div><div id="liste" class="liste"><p class="aide">Les couches sélectionnées apparaîtront ici.</p></div>
+<div class="actions"><button id="annuler" disabled>Annuler le dernier</button><button id="effacer" disabled>Tout effacer</button></div>
+<button id="exporter" class="primaire plein" disabled>Enregistrer cette coupe</button><a id="telecharger" hidden>Télécharger les résultats ZIP</a>
+<p class="aide export-info" id="export-info">Masques, contours ordonnés et paramètres seront enregistrés ensemble.</p>
+</aside>
+<section class="travail">
+<div class="entete-travail"><div><h1>Un point pour suivre une couche.</h1><p>Ajoute un clic pour chaque autre couche à isoler.</p></div><div class="options"><label class="case"><input id="voir-masque" type="checkbox" checked>Bande segmentée</label><button id="reset-zoom">Réinitialiser la vue</button></div></div>
+<div id="statut" class="statut" role="status"><span class="pastille"></span><span id="message">Préparation de l’image filtrée…</span></div>
+<div class="images">
+<article class="panneau"><div class="titre-image"><h2>Image filtrée</h2><span class="clic-label">Cliquer ici</span></div><canvas id="filtre-canvas" width="900" height="900" aria-label="Image filtrée : cliquer pour sélectionner une couche"></canvas><div class="pied-image"><span id="nom-filtre">Frangi</span><span id="coordonnees">X — · Y —</span></div></article>
+<article class="panneau"><div class="titre-image"><h2>Segmentation sur l’original</h2><span id="etiquette-coupe">Coupe —</span></div><canvas id="resultat-canvas" width="900" height="900" aria-label="Contrôle des couches sélectionnées sur l’image originale"></canvas><div class="pied-image"><span><i class="legende-observe"></i>Tracé suivi</span><span><i class="legende-gap"></i>Courte rupture prédite</span></div></article>
+</div>
+<div class="bas"><p><strong>Molette :</strong> zoom · <strong>Maj + glisser :</strong> déplacer la vue · Le zoom est synchronisé.</p><p>Le masque décrit la bande visible dans la réponse filtrée. Sa largeur est exprimée en pixels.</p></div>
+</section></main></body></html>

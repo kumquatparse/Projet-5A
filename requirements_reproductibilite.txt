@@ -1,0 +1,10 @@
+# Versions de la campagne de référence, Python 3.14.4 (Windows x64).
+numpy==2.4.6
+scipy==1.17.1
+scikit-image==0.26.0
+Pillow==12.2.0
+tifffile==2026.11.16
+imageio==2.38.2
+networkx==3.7
+lazy-loader==0.6
+packaging==26.2

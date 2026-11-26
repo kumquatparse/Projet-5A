@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Tablette</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="marque">
+      <div class="logo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div><strong>Studio Tablette</strong><small>Tomographie du rouleau</small></div>
+    </div>
+    <div class="header-actions">
+      <span id="activite" aria-live="polite">Connexion au studio…</span>
+      <button type="button" id="quitter" class="bouton discret">Quitter le studio</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="navigation" aria-label="Outils du studio">
+      <p class="groupe-label">Projet</p>
+      <button type="button" class="nav-btn actif" id="nav-volume">Explorer le volume</button>
+      <button type="button" class="nav-btn" id="nav-ressources">Ressources et CDR</button>
+      <div id="outils"></div>
+    </aside>
+
+    <main>
+      <p id="avis" class="avis" role="status" hidden></p>
+
+      <section id="volume-view">
+        <div class="titre-section">
+          <div>
+            <h1>Explorer le volume</h1>
+            <p>Choisir une coupe avant de lancer le suivi ou le filtrage.</p>
+          </div>
+          <button type="button" class="bouton" id="guidage">Segmentation guidée</button>
+        </div>
+        <form id="volume-form" class="outils-volume">
+          <label class="fichier-champ">Volume RAW ou image
+            <span class="champ-fichier">
+              <input id="volume" type="text" placeholder="Chemin vers le fichier RAW, TIFF ou PNG" required>
+              <button type="button" id="choisir-volume" class="bouton">Parcourir</button>
+            </span>
+          </label>
+          <label>Ordre des octets
+            <select id="ordre"><option value="little">Little-endian</option><option value="big">Big-endian</option><option value="auto">Métadonnées</option></select>
+          </label>
+          <label>Coupe Fiji
+            <input id="numero" type="number" min="1" value="1801" required>
+          </label>
+          <button type="submit" class="bouton principal" id="afficher">Afficher</button>
+        </form>
+
+        <section class="cadre-visualisation" aria-label="Aperçu de la coupe">
+          <div class="barre-image">
+            <div><strong id="coupe-titre">Aperçu</strong><span id="coupe-infos"></span></div>
+            <label class="case"><input type="checkbox" id="vue-poster" checked> Vue horizontale</label>
+          </div>
+          <div class="coupe-fond">
+            <img id="image-coupe" alt="Coupe tomographique sélectionnée" hidden>
+            <p id="image-texte">Choisir un fichier et un numéro de coupe.</p>
+          </div>
+          <div class="curseur-coupe">
+            <button type="button" id="coupe-prec" class="bouton" aria-label="Coupe précédente" disabled>−</button>
+            <input id="coupes" aria-label="Choisir une coupe Fiji" type="range" min="1" max="2660" value="1801" disabled>
+            <button type="button" id="coupe-suiv" class="bouton" aria-label="Coupe suivante" disabled>+</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="analyse-view" hidden>
+        <div class="titre-section">
+          <div><h1 id="titre-outil"></h1><p id="description-outil"></p></div>
+        </div>
+        <div class="analyse-grid">
+          <form id="analyse-form" class="carte">
+            <div class="carte-entete">
+              <h2>Réglages</h2><button id="reinitialiser" type="button" class="bouton discret">Réinitialiser</button>
+            </div>
+            <div id="champs" class="champs"></div>
+            <div class="actions-form">
+              <button id="lancer" type="submit" class="bouton principal">Lancer</button>
+              <button id="annuler" type="button" class="bouton" disabled>Arrêter</button>
+              <button id="copier-commande" type="button" class="bouton">Copier la commande</button>
+            </div>
+          </form>
+
+          <div class="carte travail">
+            <div class="carte-entete">
+              <div><h2>Exécution</h2><p id="titre-analyse">Aucun calcul lancé</p></div>
+              <span id="statut-analyse" class="statut" hidden></span>
+            </div>
+            <div class="onglets" role="group" aria-label="Affichage de l’analyse">
+              <button type="button" class="onglet actif" id="tab-resultats" aria-pressed="true">Résultats</button>
+              <button type="button" class="onglet" id="tab-journal" aria-pressed="false">Journal</button>
+            </div>
+            <div id="panneau-resultats">
+              <p id="resultats-texte" class="etat-vide">Les images et les mesures apparaîtront ici.</p>
+              <div id="zone-resultats" hidden>
+                <label>Fichier produit
+                  <select id="fichiers"></select>
+                </label>
+                <div class="apercu-resultat" id="apercu-resultat"></div>
+                <a id="ouvrir-resultat" class="lien-fichier" target="_blank" rel="noopener">Ouvrir le fichier</a>
+              </div>
+              <div id="dossier-resultats" class="dossier-resultats" hidden>
+                <span id="chemin-resultats"></span>
+                <button type="button" id="ouvrir-dossier" class="bouton">Ouvrir le dossier</button>
+              </div>
+            </div>
+            <div id="panneau-journal" hidden>
+              <div class="sortie-console"><pre id="journal"></pre></div>
+              <p id="chemin-journal" class="chemin"></p>
+              <a id="ouvrir-journal" class="lien-fichier" target="_blank" rel="noopener" hidden>Ouvrir le journal complet</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ressources-view" hidden>
+        <div class="titre-section">
+          <div><h1>Ressources et CDR</h1><p>Accéder aux résultats préparés et vérifier l’environnement Python.</p></div>
+        </div>
+        <div class="ressources">
+          <section class="carte ressource">
+            <h2>Présentation technique</h2>
+            <p>Schémas, figures et fiches de présentation du projet.</p>
+            <ul class="liens" id="liens-cdr">
+              <li><a href="/cdr/schemas.html" target="_blank" rel="noopener">Ouvrir les sept schémas</a></li>
+              <li><a href="/cdr/guide_presentation.html" target="_blank" rel="noopener">Consulter les fiches de présentation</a></li>
+              <li><a href="/cdr/index.html" target="_blank" rel="noopener">Parcourir la banque d’images</a></li>
+            </ul>
+            <p id="cdr-absente" hidden>La banque d’images est attendue dans <code>output/CDR_banque_images</code>.</p>
+          </section>
+          <section class="carte ressource">
+            <h2>Débogage</h2>
+            <p>Le diagnostic teste les dépendances dans le Python qui exécute les analyses.</p>
+            <p id="chemin-python" class="chemin"></p>
+            <div class="ligne-boutons">
+              <button type="button" id="diagnostic" class="bouton principal">Tester les dépendances</button>
+              <button type="button" id="ouvrir-studio" class="bouton">Journaux et résultats</button>
+            </div>
+          </section>
+          <section class="carte ressource">
+            <h2>Segmentation guidée</h2>
+            <p>Le suivi au clic utilise la coupe sélectionnée dans l’explorateur. Il s’exécute dans sa propre fenêtre de navigateur.</p>
+            <div class="ligne-boutons">
+              <button type="button" id="guidage-ressources" class="bouton">Ouvrir le guidage</button>
+              <button type="button" id="arreter-guidage" class="bouton">Arrêter le guidage</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

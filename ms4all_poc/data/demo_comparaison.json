@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "id": "demo_ozonation_B",
+  "title": "Métaldéhyde : scénario synthétique B",
+  "demo": true,
+  "molecule": {"name": "métaldéhyde", "formula": "C8H16O4", "cid": 61021},
+  "process": "Ozonation - scénario pédagogique fictif B",
+  "time": {"unit": "u.a.", "kind": "simulation", "real_time_equivalent": false},
+  "parameters": {"Mode": "Données synthétiques, aucun moteur de chimie exécuté", "Traitement": "Ozonation fictive, second jeu de courbes", "Comparabilité": "Même inventaire initial et axe abstrait ; aucun effet de dose démontré"},
+  "series": [
+    {"time": 0, "counts": {"parent": 100, "fragment_c4": 0, "fragment_c2": 0, "co2": 0}},
+    {"time": 1, "counts": {"parent": 95, "fragment_c4": 5, "fragment_c2": 5, "co2": 10}},
+    {"time": 2, "counts": {"parent": 85, "fragment_c4": 15, "fragment_c2": 15, "co2": 30}},
+    {"time": 3, "counts": {"parent": 75, "fragment_c4": 25, "fragment_c2": 25, "co2": 50}},
+    {"time": 4, "counts": {"parent": 65, "fragment_c4": 35, "fragment_c2": 35, "co2": 70}},
+    {"time": 5, "counts": {"parent": 55, "fragment_c4": 40, "fragment_c2": 45, "co2": 110}}
+  ],
+  "species": [
+    {"id": "parent", "name": "Métaldéhyde", "formula": "C8H16O4", "carbon_atoms": 8, "role": "parent", "identity_status": "confirmed", "smiles": null, "source_ids": ["pubchem_parent"], "hazard": {"status": "not_documented", "summary": "Aucun résultat toxicologique exploitable n'est inclus dans ce jeu de démonstration. La fiche d'identité PubChem n'est pas utilisée comme preuve de toxicité.", "source_ids": []}},
+    {"id": "fragment_c4", "name": "Fragment C4 non résolu", "formula": null, "carbon_atoms": 4, "role": "product", "identity_status": "unresolved", "smiles": null, "source_ids": [], "hazard": {"status": "not_documented", "summary": "Identité chimique non résolue ; aucune toxicité ni structure déduite.", "source_ids": []}},
+    {"id": "fragment_c2", "name": "Fragment C2 non résolu", "formula": null, "carbon_atoms": 2, "role": "product", "identity_status": "unresolved", "smiles": null, "source_ids": [], "hazard": {"status": "not_documented", "summary": "Identité chimique non résolue ; aucune toxicité ni structure déduite.", "source_ids": []}},
+    {"id": "co2", "name": "Dioxyde de carbone (CO2)", "formula": "CO2", "carbon_atoms": 1, "role": "product", "identity_status": "confirmed", "smiles": null, "source_ids": [], "hazard": {"status": "not_documented", "summary": "Espèce imposée dans le scénario synthétique ; aucune évaluation de danger ou d'exposition fournie.", "source_ids": []}}
+  ],
+  "reactions": [
+    {"from": "parent", "to": "fragment_c4", "label": "Lien illustratif, non stœchiométrique", "evidence": "synthetic"},
+    {"from": "parent", "to": "fragment_c2", "label": "Lien illustratif, non stœchiométrique", "evidence": "synthetic"},
+    {"from": "fragment_c4", "to": "co2", "label": "Lien illustratif, non stœchiométrique", "evidence": "synthetic"},
+    {"from": "fragment_c2", "to": "co2", "label": "Lien illustratif, non stœchiométrique", "evidence": "synthetic"}
+  ],
+  "mass_distribution": [{"mass_da": 176.21, "abundance": 55, "species_ids": ["parent"]}, {"mass_da": 44.01, "abundance": 110, "species_ids": ["co2"]}],
+  "sources": [
+    {"id": "document_reference", "title": "Document_Metaldheyde.docx - référence de contexte ; aucune valeur extraite", "url": null, "kind": "Référence documentaire, pas une preuve des chiffres"},
+    {"id": "pubchem_parent", "title": "PubChem : Metaldehyde, CID 61021", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/61021", "kind": "Identité de la molécule mère uniquement"},
+    {"id": "comptox_docs", "title": "US EPA : CompTox Chemicals Dashboard", "url": "https://www.epa.gov/comptox-tools/comptox-chemicals-dashboard", "kind": "Documentation de base de données, aucune propriété importée"}
+  ],
+  "limitations": ["Les espèces et masses sont imposées pour illustrer l'interface ; elles ne sont pas prédites par MS4ALL.", "Le bilan de carbone est construit pour être conservé ; hydrogène, oxygène et stœchiométrie ne sont pas modélisés.", "Ce jeu ne justifie aucune conclusion sur l'efficacité réelle d'une dose ou d'un procédé."]
+}

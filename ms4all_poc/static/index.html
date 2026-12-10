@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b36">
+  <title>MS4ALL · Report Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Navigation principale">
+    <a class="brand" href="/" aria-label="Accueil Report Studio"><span class="brand-icon" aria-hidden="true">m<span>4</span></span><span>MS4ALL<small>REPORT STUDIO</small></span></a>
+    <p class="sidebar-label">ESPACE D’ANALYSE</p>
+    <div class="nav-active"><span aria-hidden="true">▤</span> Générateur de rapports</div>
+    <div class="sidebar-note"><span class="tiny-dot"></span> Des données aux décisions<small>Un même résultat, une lecture adaptée à chaque utilisateur.</small></div>
+    <footer class="sidebar-footer"><strong>Prototype hackathon</strong><p>POC indépendant de démonstration. Interface et exemples non officiels.</p><span class="version">VERSION 0.1 · LOCAL</span></footer>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="breadcrumb">Espace d’analyse</span><span class="slash">/</span><strong>Rapports</strong></div><div class="local-badge"><span class="tiny-dot"></span> Exécution locale</div></header>
+    <section class="intro"><div><p class="eyebrow">REPORTING SCIENTIFIQUE PERSONNALISÉ</p><h1>Donner du sens<br>aux résultats simulés<span>.</span></h1><p class="intro-copy">Explorez les produits de transformation. Composez un rapport<br class="desktop-break"> adapté à votre public, traçable jusqu’aux données.</p></div><div class="intro-mark" aria-hidden="true"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="orbit orbit-c"></span><i></i></div></section>
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    <div id="error" class="error-banner" role="alert" hidden></div>
+    <div class="workspace-toolbar"><div><span id="data-badge" class="badge badge-neutral">Aucune donnée</span><span id="dataset-meta" class="dataset-meta">Chargement des exemples…</span></div><div class="toolbar-actions"><button id="import-button" class="button button-secondary" type="button">Importer un JSON</button><button id="export-data" class="button button-quiet" type="button" disabled>Données JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
+    <div class="workspace-grid">
+      <section class="configuration" aria-label="Configuration du rapport">
+        <div class="card setup-card"><div class="card-heading"><span class="step">01</span><h2>Configurer le rapport</h2></div>
+          <label class="field-label" for="example-select">Jeu de données</label><select id="example-select" disabled><option>Chargement…</option></select>
+          <div class="field-group"><span class="field-label" id="profile-label">À qui s’adresse le rapport ?</span><div class="profile-options" role="radiogroup" aria-labelledby="profile-label"><label class="profile-option"><input type="radio" name="profile" value="student" checked><span><strong>Étudiant</strong><small>Comprendre et apprendre</small></span><span class="radio-dot"></span></label><label class="profile-option"><input type="radio" name="profile" value="researcher"><span><strong>Chercheur</strong><small>Méthode, résultats et limites</small></span><span class="radio-dot"></span></label><label class="profile-option"><input type="radio" name="profile" value="industry"><span><strong>Industriel</strong><small>Synthèse et points de vigilance</small></span><span class="radio-dot"></span></label></div></div>
+          <label class="field-label" for="report-title">Titre du rapport</label><input id="report-title" type="text" maxlength="180" placeholder="Rapport de dégradation moléculaire">
+          <div class="ai-setting"><label class="check-row"><input id="use-llm" type="checkbox" disabled><span><strong>Organiser avec l’IA</strong><small id="ai-config-hint">Vérification de la configuration…</small></span></label></div>
+        </div>
+        <div class="card scope-card"><div class="card-heading"><span class="step">02</span><h2>Choisir le contenu</h2></div><details open><summary>Sections du rapport<span id="section-count"></span></summary><div id="section-options" class="check-list"></div></details><details open><summary>Produits de transformation<span id="species-count"></span></summary><p class="muted small scope-hint">La molécule mère est incluse. La sélection des produits limite les détails du rapport ; elle ne constitue pas un bilan global de toxicité.</p><div class="selection-actions"><button id="select-all-species" type="button">Tout sélectionner</button><button id="clear-species" type="button">Tout retirer</button></div><div id="species-options" class="check-list species-list"></div></details></div>
+        <div class="generate-area"><button id="preview-button" class="button button-primary" type="button" disabled>Générer le pré-rapport</button><p>Contrôlez l’aperçu avant l’export PDF.</p></div>
+      </section>
+      <section class="card preview-card" aria-label="Aperçu et exploration des résultats">
+        <div class="preview-heading"><div><p class="eyebrow">ESPACE DE PRÉVISUALISATION</p><h2 id="preview-heading">Votre rapport, à la carte</h2></div><button id="pdf-button" class="button button-primary compact" type="button" disabled>Exporter le PDF</button></div>
+        <div class="tabs" role="tablist" aria-label="Vue des résultats"><button class="tab active" role="tab" aria-selected="true" aria-controls="panel-report" id="tab-report" data-tab="report">Pré-rapport</button><button class="tab" role="tab" aria-selected="false" aria-controls="panel-curves" id="tab-curves" data-tab="curves">Courbes</button><button class="tab" role="tab" aria-selected="false" aria-controls="panel-species" id="tab-species" data-tab="species">Produits</button><button class="tab" role="tab" aria-selected="false" aria-controls="panel-reactions" id="tab-reactions" data-tab="reactions">Réactions</button><button class="tab" role="tab" aria-selected="false" aria-controls="panel-mass" id="tab-mass" data-tab="mass">Masses</button></div>
+        <div id="stale-notice" class="stale-notice" hidden>Configuration modifiée. Régénérez le pré-rapport pour mettre à jour le PDF.</div>
+        <div class="preview-content"><section id="panel-report" class="tab-panel" role="tabpanel" aria-labelledby="tab-report"><div class="empty-state"><span class="empty-symbol">▤</span><h3>Le pré-rapport apparaîtra ici</h3><p>Choisissez vos données et votre public,<br>puis générez un premier aperçu.</p></div></section><section id="panel-curves" class="tab-panel" role="tabpanel" aria-labelledby="tab-curves" hidden></section><section id="panel-species" class="tab-panel" role="tabpanel" aria-labelledby="tab-species" hidden></section><section id="panel-reactions" class="tab-panel" role="tabpanel" aria-labelledby="tab-reactions" hidden></section><section id="panel-mass" class="tab-panel" role="tabpanel" aria-labelledby="tab-mass" hidden></section></div>
+        <div class="preview-footer"><span class="tiny-dot"></span><span>Chiffres calculés à partir des données · Sources et limites conservées dans le rapport</span></div>
+      </section>
+    </div>
+    <footer class="page-footer"><span>MS4ALL · Report Studio</span><span>Un outil d’exploration scientifique, avec ses incertitudes.</span></footer>
+  </main>
+</body>
+</html>
